@@ -1,8 +1,5 @@
 # Lap Overview
-The lab focuses on:
-- Reading and organizing CSV data  
-- Filtering and aggregating data using OOP design  
-- Demonstrating reusability and clarity in code  
+The lab focuses on how to design classes (DataLoader, DB, and Table) to handle data loading, filtering, aggregation systematically and to combine two tables from two files
 
 ----------------------------------------------------------------------------------------------------
 ----------------------------------------------------------------------------------------------------
@@ -10,9 +7,10 @@ The lab focuses on:
 # Project Structure
 oop_lab_1/
 │
-├── README.md                # Project documentation 
-├── Cities.csv               # The dataset used in the lab
-└── data_processing.py       # The main Python script containing OOP classes and analysis
+├── README.md
+├── Cities.csv
+├── Countries.csv
+└── data_processing.py
 
 ----------------------------------------------------------------------------------------------------
 ----------------------------------------------------------------------------------------------------
@@ -21,45 +19,24 @@ oop_lab_1/
 
 **Class: DataLoader**
 Handles loading CSV data files into Python objects.
+- Attributes: base_path - The base for all data files.
+- Key Methods: __init__(base_path=None) Initializes the base directory, load_csv(filename) Loads a CSV file and returns its contents.
 
-**Attributes**
-- path : The base directory where data files are stored.
-
-**Key Methods**
-- __init__(base_path=None)
-  Initializes the data loader. If no base path is given, it uses the script’s directory.
-- load_csv(filename) 
-  Reads a CSV file and returns its content as a list of dictionaries.  
-  Each row in the CSV becomes a dictionary where keys are column names.
-
-----------------------------------------------------------------------------------------------------
+**Class: DB**
+- Attributes: tables - A dictionary that maps table names to their corresponding Table objects.
+- Key Methods: insert(table) - Adds a Table object to the database, search(table_name) - Retrieves a Table object by its name.
 
 **Class: Table**
-Encapsulates a table of data and provides operations for filtering and aggregation.
-
-**Attributes**
-- name : A string representing the name of the table.
-- table : A list of dictionaries representing the dataset.
-
-**Key Methods**
-- filter(predicate)
-  Filters rows based on a condition (a lambda or function).  
-  Returns a new `Table` instance containing only matching rows.
-- aggregate(func, column) 
-  Applies an aggregation function (e.g., average, max, count) to a specific column.  
-  Automatically converts numeric values to floats when possible.
+- Attributes: table_name - Name of the table, table - A list of dictionaries, each representing a row.
+- Key Methods: filter(condition) - Returns a new Table object containing only the given condition, aggregate(func, column) - Applies a function to a   column of numeric values, __str__() - Returns a string representation of the table
 
 ----------------------------------------------------------------------------------------------------
 ----------------------------------------------------------------------------------------------------
 
 # How to Test and Run the Code
 1.Prepare a project folder
-    oop_lab_1/
-    │
-    ├── Cities.csv               # The dataset used in the lab
-    └── data_processing.py       # The main Python script containing OOP classes and analysis
 
 2.Run the program (data_processing.py)
 
-3.Check if the output is correct compared to the table.
+3.Check if the output is correct compared to the given result.
 
